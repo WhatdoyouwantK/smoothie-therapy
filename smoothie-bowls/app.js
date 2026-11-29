@@ -257,6 +257,40 @@ function renderStage() {
   const base = smoothieData.bases[currentBowl.base] || smoothieData.bases['strawberry-smoothie-bowl'];
   const isMalibuBottle = currentBowl.base === 'malibu-mango';
 
+  const statusEl = document.getElementById('visualizerStatus');
+  const titleEl = document.getElementById('visualizerTitle');
+  const chipEl = document.getElementById('visualizerChip');
+
+  if (isMalibuBottle) {
+    if (statusEl) statusEl.textContent = 'Interactive 3D Preview';
+    if (titleEl) titleEl.textContent = 'Malibu Mango Tropical Blend';
+    if (chipEl) {
+      chipEl.textContent = '3D Glass Studio';
+      chipEl.classList.add('mango-3d-chip');
+    }
+
+    if (window.Malibu3DStudio && window.Malibu3DStudio.isAvailable()) {
+      stage.classList.add('malibu-3d-active');
+      const ok = window.Malibu3DStudio.mount(stage, {
+        booster: currentBowl.booster,
+        toppings: currentBowl.toppings
+      });
+      if (ok) return;
+      stage.classList.remove('malibu-3d-active');
+    }
+  } else {
+    if (window.Malibu3DStudio && window.Malibu3DStudio.mounted) {
+      window.Malibu3DStudio.unmount();
+    }
+    stage.classList.remove('malibu-3d-active');
+    if (statusEl) statusEl.textContent = 'Live Texture Preview';
+    if (titleEl) titleEl.textContent = 'Sub-Zero Fruit Blend';
+    if (chipEl) {
+      chipEl.textContent = 'Custom Atelier';
+      chipEl.classList.remove('mango-3d-chip');
+    }
+  }
+
   // Booster Ribbon/Swirl Builder
   let boosterSvg = '';
   if (currentBowl.booster === 'pure-honey') {

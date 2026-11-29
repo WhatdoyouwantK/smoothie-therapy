@@ -129,10 +129,10 @@
         <div class="studio-visualizer-card">
           <div class="visualizer-header">
             <div>
-              <span class="visualizer-status">Live Texture Preview</span>
-              <h3 style="font-family: var(--font-serif); font-size: 1.3rem; color: #ffffff;">Sub-Zero Fruit Blend</h3>
+              <span class="visualizer-status" id="visualizerStatus">Live Texture Preview</span>
+              <h3 id="visualizerTitle" style="font-family: var(--font-serif); font-size: 1.3rem; color: #ffffff;">Sub-Zero Fruit Blend</h3>
             </div>
-            <span class="visualizer-chip">Custom Atelier</span>
+            <span class="visualizer-chip" id="visualizerChip">Custom Atelier</span>
           </div>
 
           <div class="studio-stage-box" id="bowlStageSvgContainer">
@@ -478,8 +478,10 @@
     </div>
   </footer>
 
-  <!-- Shared Store + Dedicated App JS Engine -->
+  <!-- Shared Store + Three.js 3D Studio Engine + Dedicated App JS Engine -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
   <script src="../shared/cart-store.js"></script>
+  <script src="malibu-3d.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
