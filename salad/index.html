@@ -17,6 +17,7 @@
   <!-- Dedicated Stylesheet -->
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="../shared/checkout-extras.css">
+  <link rel="stylesheet" href="../shared/motion.css">
 </head>
 <body>
 
@@ -36,11 +37,11 @@
       </div>
 
       <nav class="nav-links">
-        <a href="../index.html" class="nav-link">← Menu Utama</a>
         <a href="#studio" class="nav-link">Wrap Studio</a>
-        <a href="#philosophy" class="nav-link">Visi &amp; Nilai Nutrisi</a>
+        <a href="#philosophy" class="nav-link">Nilai Nutrisi</a>
         <a href="../smoothie-bowls/index.html" class="nav-portal-pill">
-          <span>🥣 Smoothie Bowl &amp; Malibu Mango Atelier →</span>
+          <span>Smoothie Bowl Studio</span>
+          <span class="st-arrow-glide">→</span>
         </a>
       </nav>
 
@@ -69,7 +70,7 @@
           <span>Artisanal Fresh Salad Wrap</span>
         </div>
         <h1>The Art of the <em>Chicken Salad Wrap</em></h1>
-        <p>Tortilla wrap panggang hangat yang membungkus potongan empuk boneless chicken fillet, kesegaran daun selada romaine kaya serat, dan saus Thousand Island atau Roasted Sesame. Pilihan makanan sehat, lezat, mengenyangkan, dan ramah di kantong.</p>
+        <p>Tortilla panggang hangat berisi boneless chicken fillet, selada romaine renyah, dan pilihan saus Thousand Island atau Roasted Sesame.</p>
 
         <div class="hero-badges-strip">
           <div class="hero-stat-badge">
@@ -91,9 +92,9 @@
             <i data-lucide="sliders" style="width: 16px; height: 16px;"></i>
             <span>Rakit Custom Wrap</span>
           </a>
-          <a href="../index.html" class="btn-ghost">
-            <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i>
-            <span>Kembali ke Menu Utama</span>
+          <a href="#philosophy" class="btn-ghost">
+            <span>Nilai Nutrisi</span>
+            <i data-lucide="arrow-down" style="width: 15px; height: 15px;"></i>
           </a>
         </div>
       </div>
@@ -128,11 +129,8 @@
         <!-- Live Graphic Visualizer -->
         <div class="studio-visualizer-card">
           <div class="visualizer-header">
-            <div>
-              <span class="visualizer-status">Live Recipe Preview</span>
-              <h3 style="font-family: var(--font-serif); font-size: 1.3rem; color: #ffffff;">Layered Wrap Composition</h3>
-            </div>
-            <span class="visualizer-chip">Custom Recipe</span>
+            <h3 class="visualizer-title">Custom Salad Wrap</h3>
+            <span class="visualizer-chip">Preview</span>
           </div>
 
           <div class="studio-stage-box" id="wrap3DStage">
@@ -157,20 +155,19 @@
               <div class="hud-gauge-bar"><div class="hud-gauge-fill fiber-fill" id="hudFiberBar" style="width: 50%;"></div></div>
             </div>
             <div class="hud-item highlighted">
-              <span class="hud-label">Harga Total</span>
+              <span class="hud-label">Total</span>
               <span class="hud-val" id="hudPrice">Rp 20.000</span>
-              <span class="hud-price-badge"><span class="pulse-dot"></span>Live</span>
             </div>
           </div>
 
           <div class="quick-pick-row">
             <button class="quick-pick-btn" onclick="surpriseMeWrap()">🎲 Surprise Me</button>
-            <button class="quick-pick-btn" onclick="healthiestWrap()">💪 Healthiest Combo</button>
+            <button class="quick-pick-btn" onclick="healthiestWrap()">💪 Healthiest</button>
           </div>
 
           <button class="btn-gold" style="width: 100%; justify-content: center; margin-top: 12px;" onclick="addCustomWrapToBag()">
             <i data-lucide="plus-circle" style="width: 16px; height: 16px;"></i>
-            <span>+ Masukkan Custom Wrap ke Keranjang</span>
+            <span>Tambah ke Keranjang</span>
           </button>
         </div>
 
@@ -180,10 +177,10 @@
           <div class="control-group-block">
             <div class="control-header-row">
               <div>
-                <span class="control-step-badge">Langkah 01</span>
-                <h3 class="control-title">Pilihan Kulit Tortilla</h3>
+                <span class="control-step-badge">01 • Tortilla</span>
+                <h3 class="control-title">Kulit Tortilla</h3>
               </div>
-              <span class="control-hint">Dasar Resmi</span>
+              <span class="control-hint">Standar</span>
             </div>
             <div class="ingredient-cards-grid" id="baseOptionsContainer" role="radiogroup" aria-label="Pilihan Kulit Tortilla"></div>
           </div>
@@ -192,10 +189,10 @@
           <div class="control-group-block">
             <div class="control-header-row">
               <div>
-                <span class="control-step-badge">Langkah 02</span>
-                <h3 class="control-title">Sayuran Segar Bersih</h3>
+                <span class="control-step-badge">02 • Sayuran</span>
+                <h3 class="control-title">Sayuran Segar</h3>
               </div>
-              <span class="control-hint">Pilih 1 Sayur</span>
+              <span class="control-hint">Pilih 1</span>
             </div>
             <div class="ingredient-cards-grid" id="greensOptionsContainer" role="radiogroup" aria-label="Sayuran Segar Bersih"></div>
           </div>
@@ -204,10 +201,10 @@
           <div class="control-group-block">
             <div class="control-header-row">
               <div>
-                <span class="control-step-badge">Langkah 03</span>
-                <h3 class="control-title">Saus Salad Pilihan</h3>
+                <span class="control-step-badge">03 • Saus</span>
+                <h3 class="control-title">Pilihan Saus</h3>
               </div>
-              <span class="control-hint">Pilih 1 Saus</span>
+              <span class="control-hint">Pilih 1</span>
             </div>
             <div class="ingredient-cards-grid" id="dressingOptionsContainer" role="radiogroup" aria-label="Saus Salad Pilihan"></div>
           </div>
@@ -216,10 +213,10 @@
           <div class="control-group-block">
             <div class="control-header-row">
               <div>
-                <span class="control-step-badge">Langkah 04</span>
-                <h3 class="control-title">Ekstra Porsi Bahan Utama</h3>
+                <span class="control-step-badge">04 • Ekstra</span>
+                <h3 class="control-title">Tambahan Porsi</h3>
               </div>
-              <span class="control-hint">Bahan Resmi (Opsional)</span>
+              <span class="control-hint">Opsional</span>
             </div>
             <div class="ingredient-cards-grid" id="toppingsOptionsContainer" role="group" aria-label="Ekstra Porsi Bahan Utama"></div>
           </div>
@@ -491,8 +488,9 @@
     </div>
   </footer>
 
-  <!-- Shared Store + Dedicated App JS Engine -->
+  <!-- Shared Store + Motion Engine + Dedicated App JS Engine -->
   <script src="../shared/cart-store.js"></script>
+  <script src="../shared/motion.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

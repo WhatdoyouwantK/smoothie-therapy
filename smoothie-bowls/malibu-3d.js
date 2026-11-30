@@ -809,32 +809,31 @@
       this.activeBooster = null;
       this.activeToppings = new Set();
 
-      // Build clean wrapper + subtle studio UI controls inside stage box
+      // Build clean wrapper + minimal angle toggle inside stage box
       container.innerHTML = '';
       const wrap = document.createElement('div');
       wrap.className = 'malibu-3d-canvas-wrap';
 
-      const hudTop = document.createElement('div');
-      hudTop.className = 'malibu-3d-badge';
-      hudTop.innerHTML = '<span class="malibu-3d-dot"></span><span>3D Model • Geser 360°</span>';
-
       const controlsBar = document.createElement('div');
       controlsBar.className = 'malibu-3d-view-bar';
+      controlsBar.setAttribute('data-active-index', '0');
       controlsBar.innerHTML = `
-        <button type="button" class="malibu-view-pill active" data-view="hero" title="Sudut 3/4 Gelas">3/4 Gelas</button>
-        <button type="button" class="malibu-view-pill" data-view="top" title="Lihat Topping dari Atas">Atas (Topping)</button>
+        <span class="malibu-view-thumb" aria-hidden="true"></span>
+        <button type="button" class="malibu-view-pill active" data-view="hero" data-index="0" title="Sudut 3/4 Gelas">Gelas</button>
+        <button type="button" class="malibu-view-pill" data-view="top" data-index="1" title="Lihat Topping dari Atas">Atas</button>
       `;
 
-      wrap.appendChild(hudTop);
       wrap.appendChild(controlsBar);
       container.appendChild(wrap);
 
-      // View toggle buttons
+      // View toggle buttons with smooth gliding pill thumb
       controlsBar.querySelectorAll('.malibu-view-pill').forEach((btn) => {
         btn.addEventListener('pointerdown', (e) => e.stopPropagation());
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
           const mode = btn.getAttribute('data-view');
+          const idx = btn.getAttribute('data-index') || '0';
+          controlsBar.setAttribute('data-active-index', idx);
           this.setViewMode(mode);
           controlsBar.querySelectorAll('.malibu-view-pill').forEach((b) =>
             b.classList.toggle('active', b === btn)
@@ -865,7 +864,7 @@
       renderer.toneMappingExposure = 1.12;
       renderer.domElement.className = 'malibu-3d-canvas';
       renderer.domElement.setAttribute('aria-label', 'Model 3D Interaktif Malibu Mango Smoothie');
-      wrap.insertBefore(renderer.domElement, hudTop);
+      wrap.insertBefore(renderer.domElement, controlsBar);
 
       this.renderer = renderer;
       this.scene = new THREE.Scene();

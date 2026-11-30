@@ -1,0 +1,893 @@
+/* ==========================================================================
+   SMOOTHIE THERAPY — Sleek Editorial Polish & Smooth Motion System
+   Inspired by modern luxury product UI (fluid expo-out easing, clean hairlines,
+   staggered scroll choreography, GPU-composited micro-interactions).
+   ========================================================================== */
+
+:root {
+  --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.25, 0.9, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --surface-hairline: rgba(255, 255, 255, 0.075);
+  --surface-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.065);
+  --shadow-sleek: 0 24px 60px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+  --shadow-sleek-hover: 0 28px 68px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255, 255, 255, 0.08) inset;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Subtle refined scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+/* ==========================================================================
+   1. CHOREOGRAPHED REVEAL ANIMATIONS (GPU-Composited)
+   Only hides elements once JS marks html.motion-ready (zero blank fallback)
+   ========================================================================== */
+html.motion-ready .motion-reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.988);
+  filter: blur(4px);
+  transition:
+    opacity 0.72s var(--ease-expo) var(--reveal-delay, 0ms),
+    transform 0.82s var(--ease-expo) var(--reveal-delay, 0ms),
+    filter 0.72s var(--ease-expo) var(--reveal-delay, 0ms);
+  will-change: opacity, transform, filter;
+}
+
+html.motion-ready .motion-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+}
+
+/* Subtle horizontal slide for hero visual / cards */
+html.motion-ready .motion-reveal-soft {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 0.65s var(--ease-expo) var(--reveal-delay, 0ms),
+    transform 0.75s var(--ease-expo) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+html.motion-ready .motion-reveal-soft.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* ==========================================================================
+   2. SLEEK NAVIGATION ELEVATION ON SCROLL
+   ========================================================================== */
+.nav-header,
+.site-nav {
+  transition:
+    background-color 0.4s var(--ease-expo),
+    border-color 0.4s var(--ease-expo),
+    box-shadow 0.4s var(--ease-expo),
+    backdrop-filter 0.4s var(--ease-expo);
+}
+
+.nav-header.is-scrolled,
+.site-nav.is-scrolled {
+  background: rgba(9, 8, 7, 0.9) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.52);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+}
+
+/* ==========================================================================
+   3. SLEEKER EDITORIAL SURFACES & CARD ELEVATION
+   ========================================================================== */
+.studio-visualizer-card,
+.control-group-block,
+.coldchain-card,
+.hero-visual-card,
+.product-card,
+.studio-portal-card,
+.pillar-card,
+.review-card {
+  border-color: var(--surface-hairline);
+  box-shadow: var(--shadow-sleek);
+  transition:
+    transform 0.48s var(--ease-expo),
+    border-color 0.38s var(--ease-expo),
+    box-shadow 0.48s var(--ease-expo),
+    background-color 0.38s var(--ease-expo);
+}
+
+.studio-visualizer-card {
+  background: linear-gradient(180deg, rgba(26, 23, 20, 0.96) 0%, rgba(17, 15, 13, 0.98) 100%);
+  box-shadow: var(--shadow-sleek);
+}
+
+.control-group-block {
+  background: linear-gradient(180deg, rgba(24, 21, 18, 0.92) 0%, rgba(17, 15, 13, 0.96) 100%);
+}
+
+.control-group-block:hover {
+  border-color: rgba(255, 255, 255, 0.13);
+}
+
+.coldchain-card:hover,
+.product-card:hover,
+.studio-portal-card:hover,
+.pillar-card:hover,
+.review-card:hover {
+  transform: translate3d(0, -5px, 0);
+  box-shadow: var(--shadow-sleek-hover);
+}
+
+/* Refined Hero Stats Strip (clean vertical stack instead of cramped inline) */
+.hero-stat-badge {
+  flex-direction: column;
+  align-items: flex-start !important;
+  gap: 2px !important;
+  padding: 10px 16px !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: var(--surface-highlight);
+  transition: transform 0.35s var(--ease-expo), border-color 0.3s ease;
+}
+.hero-stat-badge:hover {
+  transform: translate3d(0, -2px, 0);
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+.hero-stat-badge .stat-num {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.hero-stat-badge .stat-label {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+/* Sleeker Hero Image Zoom */
+.hero-wrap-photo,
+.product-card img {
+  transition: transform 0.85s var(--ease-expo);
+  will-change: transform;
+}
+.hero-visual-card:hover .hero-wrap-photo,
+.product-card:hover img {
+  transform: scale(1.04);
+}
+
+/* ==========================================================================
+   4. TACTILE OPTION CARDS & ANIMATED SELECTION STATES
+   ========================================================================== */
+.base-tab-card,
+.booster-chip,
+.topping-toggle-card,
+.ingredient-card {
+  border-color: rgba(255, 255, 255, 0.075);
+  background: rgba(255, 255, 255, 0.024);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  transition:
+    transform 0.38s var(--ease-expo),
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.38s var(--ease-expo);
+}
+
+.base-tab-card:hover,
+.booster-chip:hover,
+.topping-toggle-card:hover,
+.ingredient-card:hover {
+  transform: translate3d(0, -2px, 0);
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.base-tab-card:active,
+.booster-chip:active,
+.topping-toggle-card:active,
+.ingredient-card:active {
+  transform: scale(0.985);
+  transition-duration: 0.12s;
+}
+
+.base-tab-card.active,
+.topping-toggle-card.active {
+  background: rgba(251, 113, 133, 0.075);
+  border-color: rgba(251, 113, 133, 0.55);
+  box-shadow:
+    0 10px 28px rgba(244, 63, 94, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.booster-chip.selected {
+  background: rgba(212, 175, 55, 0.085);
+  border-color: rgba(212, 175, 55, 0.55);
+  box-shadow:
+    0 10px 26px rgba(212, 175, 55, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Smooth spring checkmark on active ingredient cards */
+.option-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+.option-card-title {
+  font-weight: 600;
+  font-size: 0.86rem;
+  color: #ffffff;
+  line-height: 1.25;
+}
+.option-card-price {
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.option-card-desc {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  line-height: 1.42;
+  margin-top: 4px;
+}
+.option-check-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: transparent;
+  flex-shrink: 0;
+  transition:
+    background-color 0.28s var(--ease-expo),
+    border-color 0.28s var(--ease-expo),
+    color 0.2s ease,
+    transform 0.36s var(--ease-spring);
+}
+.base-tab-card.active .option-check-dot,
+.topping-toggle-card.active .option-check-dot {
+  background: #fb7185;
+  border-color: #fb7185;
+  color: #ffffff;
+  transform: scale(1.06);
+}
+.booster-chip.selected .option-check-dot {
+  background: #d4af37;
+  border-color: #d4af37;
+  color: #0b0a09;
+  transform: scale(1.06);
+}
+
+/* ==========================================================================
+   5. SILKY BUTTON SHEEN, SPRING PRESS & GLIDING 3D VIEW SWITCHER
+   ========================================================================== */
+.btn-ruby,
+.btn-gold,
+.nav-btn-po {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.38s var(--ease-expo),
+    box-shadow 0.38s var(--ease-expo),
+    filter 0.3s ease;
+}
+
+.btn-ruby::after,
+.btn-gold::after,
+.nav-btn-po::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.24) 48%,
+    transparent 76%
+  );
+  transform: translate3d(-130%, 0, 0);
+  transition: transform 0.72s var(--ease-expo);
+  pointer-events: none;
+}
+
+.btn-ruby:hover::after,
+.btn-gold:hover::after,
+.nav-btn-po:hover::after {
+  transform: translate3d(130%, 0, 0);
+}
+
+.btn-ruby:hover,
+.btn-gold:hover,
+.nav-btn-po:hover {
+  transform: translate3d(0, -2px, 0);
+}
+
+.btn-ruby:active,
+.btn-gold:active,
+.nav-btn-po:active,
+.btn-ghost:active,
+.quick-pick-btn:active {
+  transform: scale(0.975) !important;
+  transition-duration: 0.12s;
+}
+
+.quick-pick-btn {
+  transition:
+    transform 0.35s var(--ease-expo),
+    background-color 0.28s ease,
+    border-color 0.28s ease,
+    color 0.25s ease,
+    box-shadow 0.35s var(--ease-expo);
+}
+.quick-pick-btn:hover {
+  transform: translate3d(0, -1.5px, 0);
+}
+
+/* Gliding segmented pill thumb inside Malibu 3D stage */
+.malibu-3d-view-bar {
+  position: absolute;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(14, 12, 10, 0.74);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.malibu-view-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  bottom: 3px;
+  width: calc(50% - 3px);
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.24);
+  box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.45);
+  transition: transform 0.42s var(--ease-expo);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.malibu-3d-view-bar[data-active-index="1"] .malibu-view-thumb {
+  transform: translate3d(100%, 0, 0);
+}
+
+.malibu-view-pill {
+  position: relative;
+  z-index: 1;
+  min-width: 58px;
+  text-align: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.58);
+  background: transparent !important;
+  box-shadow: none !important;
+  transition: color 0.3s var(--ease-expo);
+}
+
+.malibu-view-pill.active {
+  color: #fde68a;
+}
+
+/* Smooth stage content cross-fade when switching bases */
+.stage-swap-in {
+  animation: stageSwapIn 0.48s var(--ease-expo) both;
+}
+
+@keyframes stageSwapIn {
+  from {
+    opacity: 0;
+    transform: scale(0.965) translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+/* Tabular numbers for zero-jitter HUD counter rolls */
+.hud-val {
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-gauge-fill {
+  transition: width 0.65s var(--ease-expo) !important;
+}
+
+/* Cart badge spring pop */
+.cart-badge.pop,
+#floatingCartCount.pop {
+  animation: badgeSpringPop 0.48s var(--ease-spring);
+}
+
+@keyframes badgeSpringPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.32); }
+  100% { transform: scale(1); }
+}
+
+/* ==========================================================================
+   6. GPU-COMPOSITED CART DRAWER & MODAL SHEET TRANSITIONS
+   ========================================================================== */
+.cart-drawer-overlay {
+  transition: opacity 0.42s var(--ease-expo), backdrop-filter 0.42s var(--ease-expo);
+}
+
+.cart-drawer {
+  right: 0 !important;
+  transform: translate3d(102%, 0, 0);
+  transition: transform 0.5s var(--ease-expo) !important;
+  will-change: transform;
+}
+
+.cart-drawer.open {
+  transform: translate3d(0, 0, 0);
+}
+
+.sleek-checkout-modal.open .sleek-checkout-sheet {
+  animation: sheetSpringIn 0.46s var(--ease-expo) both;
+}
+
+@keyframes sheetSpringIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* ==========================================================================
+   7. SLEEK BUTTON CLICK RIPPLE, REBOUND & MAGNETIC SPOTLIGHT (WayGo × Kumo)
+   ========================================================================== */
+.btn-main-cta,
+.btn-outline-cta,
+.btn-add-product,
+.btn-ruby,
+.btn-gold,
+.btn-ghost,
+.quick-pick-btn,
+.nav-btn-po,
+.nav-btn-qr,
+.btn-folio-cart,
+.btn-back-main,
+.nav-portal-pill,
+.btn-write-review,
+.review-nav-btn,
+.btn-sleek-checkout,
+.entry-skip-btn {
+  position: relative;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.st-ripple-host {
+  position: relative;
+  overflow: hidden;
+}
+
+.st-click-ripple {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.48) 0%,
+    rgba(255, 255, 255, 0.18) 45%,
+    rgba(255, 255, 255, 0) 75%
+  );
+  animation: stSilkRipple 0.65s var(--ease-expo) forwards;
+  z-index: 4;
+  will-change: transform, opacity;
+}
+
+@keyframes stSilkRipple {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.9;
+  }
+  60% {
+    opacity: 0.42;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.85);
+    opacity: 0;
+  }
+}
+
+/* Crisp spring rebound right after click */
+.st-btn-clicked {
+  animation: stBtnRebound 0.38s var(--ease-spring);
+}
+
+@keyframes stBtnRebound {
+  0% { transform: scale(0.965); }
+  55% { transform: scale(1.018); }
+  100% { transform: scale(1); }
+}
+
+/* Smooth arrow glide inside CTA buttons & pills */
+.btn-main-cta,
+.btn-outline-cta,
+.btn-add-product,
+.btn-ghost,
+.nav-portal-pill,
+.btn-back-main {
+  transition:
+    transform 0.38s var(--ease-expo),
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.28s ease,
+    box-shadow 0.38s var(--ease-expo);
+}
+
+.btn-main-cta::after,
+.btn-add-product::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.24) 48%,
+    transparent 76%
+  );
+  transform: translate3d(-135%, 0, 0);
+  transition: transform 0.72s var(--ease-expo);
+  pointer-events: none;
+}
+
+.btn-main-cta:hover::after,
+.btn-add-product:hover::after {
+  transform: translate3d(135%, 0, 0);
+}
+
+.btn-main-cta:hover,
+.btn-outline-cta:hover,
+.btn-add-product:hover {
+  transform: translate3d(0, -2px, 0);
+}
+
+.btn-main-cta:active,
+.btn-outline-cta:active,
+.btn-add-product:active,
+.btn-folio-cart:active,
+.btn-back-main:active,
+.nav-portal-pill:active,
+.nav-btn-qr:active,
+.btn-write-review:active {
+  transform: scale(0.968) !important;
+  transition-duration: 0.1s;
+}
+
+.st-arrow-glide {
+  display: inline-block;
+  transition: transform 0.38s var(--ease-expo);
+}
+a:hover .st-arrow-glide,
+button:hover .st-arrow-glide {
+  transform: translate3d(4px, 0, 0);
+}
+a:hover .st-arrow-glide.left,
+button:hover .st-arrow-glide.left {
+  transform: translate3d(-4px, 0, 0);
+}
+
+/* ==========================================================================
+   8. KUMO-INSPIRED INTERACTIVE CURSOR SPOTLIGHT & FLOATING MIST ORBS
+   ========================================================================== */
+.studio-portal-card,
+.product-card,
+.pillar-card,
+.hero-card-stack,
+.hero-visual-card {
+  position: relative;
+}
+
+.st-spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    var(--spotlight-color, rgba(212, 175, 55, 0.12)),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.45s var(--ease-expo);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.st-spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.studio-portal-card.salad-theme.st-spotlight-card {
+  --spotlight-color: rgba(16, 185, 129, 0.14);
+}
+.studio-portal-card.bowl-theme.st-spotlight-card {
+  --spotlight-color: rgba(244, 63, 94, 0.14);
+}
+
+/* Gentle floating cloud/mist ambient orbs for Kumo serenity */
+.kumo-ambient-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.kumo-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  opacity: 0.45;
+  will-change: transform;
+  animation: kumoFloat 14s ease-in-out infinite alternate;
+}
+
+.kumo-orb.orb-gold {
+  width: 420px;
+  height: 420px;
+  top: -120px;
+  right: 8%;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.22) 0%, transparent 70%);
+}
+
+.kumo-orb.orb-sage {
+  width: 360px;
+  height: 360px;
+  bottom: -90px;
+  left: 4%;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.18) 0%, transparent 70%);
+  animation-duration: 18s;
+  animation-delay: -4s;
+}
+
+.kumo-orb.orb-berry {
+  width: 300px;
+  height: 300px;
+  top: 28%;
+  left: 42%;
+  background: radial-gradient(circle, rgba(244, 63, 94, 0.12) 0%, transparent 70%);
+  animation-duration: 16s;
+  animation-delay: -7s;
+}
+
+@keyframes kumoFloat {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(26px, -18px, 0) scale(1.06); }
+  100% { transform: translate3d(-18px, 22px, 0) scale(0.96); }
+}
+
+/* ==========================================================================
+   9. CINEMATIC STUDIO ENTER & LEAVE PAGE TRANSITION VEIL (Kumo × WayGo)
+   ========================================================================== */
+.st-page-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 999995;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #0b0a09;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(0, 102%, 0);
+  border-top-left-radius: 36px;
+  border-top-right-radius: 36px;
+  overflow: hidden;
+  will-change: transform, opacity, border-radius;
+}
+
+.st-page-curtain::before {
+  content: '';
+  position: absolute;
+  width: min(76vw, 560px);
+  height: min(76vw, 560px);
+  border-radius: 50%;
+  filter: blur(75px);
+  opacity: 0.85;
+  transform: scale(0.9);
+  transition: transform 0.7s var(--ease-expo);
+  pointer-events: none;
+}
+
+.st-page-curtain.theme-smoothie::before {
+  background: radial-gradient(circle, rgba(244, 63, 94, 0.28) 0%, rgba(245, 158, 11, 0.16) 45%, transparent 72%);
+}
+
+.st-page-curtain.theme-wrap::before {
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.28) 0%, rgba(212, 175, 55, 0.16) 45%, transparent 72%);
+}
+
+.st-page-curtain.theme-home::before {
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.24) 0%, rgba(16, 185, 129, 0.1) 48%, transparent 72%);
+}
+
+.st-curtain-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  padding: 0 24px;
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity 0.36s var(--ease-expo) 0.12s,
+    transform 0.48s var(--ease-expo) 0.12s;
+}
+
+.st-curtain-kicker {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(245, 242, 237, 0.56);
+}
+
+.st-curtain-title {
+  font-family: var(--font-serif, 'Playfair Display', Georgia, serif);
+  font-size: clamp(1.75rem, 4.2vw, 2.6rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  line-height: 1.15;
+}
+
+.st-curtain-line {
+  width: 96px;
+  height: 1.5px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.st-curtain-line-fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.52s var(--ease-expo) 0.1s;
+}
+
+.st-page-curtain.theme-smoothie .st-curtain-line-fill {
+  background: linear-gradient(90deg, #fb7185, #f59e0b);
+}
+.st-page-curtain.theme-wrap .st-curtain-line-fill {
+  background: linear-gradient(90deg, #34d399, #d4af37);
+}
+.st-page-curtain.theme-home .st-curtain-line-fill {
+  background: linear-gradient(90deg, #f5e7a9, #d4af37);
+}
+
+/* Exit state: glides upward cleanly over the departing page */
+.st-page-curtain.is-entering {
+  pointer-events: auto;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  transition:
+    transform 0.52s cubic-bezier(0.76, 0, 0.24, 1),
+    border-radius 0.52s cubic-bezier(0.76, 0, 0.24, 1),
+    opacity 0.2s ease;
+}
+
+.st-page-curtain.is-entering::before {
+  transform: scale(1.1);
+}
+
+.st-page-curtain.is-entering .st-curtain-inner {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.st-page-curtain.is-entering .st-curtain-line-fill {
+  transform: scaleX(1);
+}
+
+/* Arrival hold state (instant cover before lifting) */
+.st-page-curtain.is-holding {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  border-radius: 0;
+  pointer-events: auto;
+}
+
+.st-page-curtain.is-holding .st-curtain-inner {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: none;
+}
+
+.st-page-curtain.is-holding .st-curtain-line-fill {
+  transform: scaleX(1);
+  transition: none;
+}
+
+/* Arrival lift-away state: silky upward veil reveal with curved bottom cloud edge */
+.st-page-curtain.is-leaving {
+  opacity: 1;
+  transform: translate3d(0, -104%, 0);
+  border-bottom-left-radius: 42px;
+  border-bottom-right-radius: 42px;
+  pointer-events: none;
+  transition:
+    transform 0.72s cubic-bezier(0.76, 0, 0.24, 1),
+    border-radius 0.72s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.st-page-curtain.is-leaving .st-curtain-inner {
+  opacity: 0;
+  transform: translate3d(0, -24px, 0);
+  transition: opacity 0.26s ease, transform 0.36s var(--ease-expo);
+}
+
+/* ==========================================================================
+   10. ACCESSIBILITY — RESPECT REDUCED MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  html.motion-ready .motion-reveal,
+  html.motion-ready .motion-reveal-soft {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+  .st-page-curtain,
+  .st-click-ripple,
+  .kumo-orb {
+    display: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

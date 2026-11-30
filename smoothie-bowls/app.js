@@ -12,8 +12,8 @@ const smoothieData = {
   bases: {
     'strawberry-smoothie-bowl': {
       id: 'strawberry-smoothie-bowl',
-      name: 'Strawberry Superfood Bowl Base',
-      desc: '120g frozen strawberry, 80g frozen banana, 60g Greek yogurt, & 50ml susu segar (Fresh Milk) (Standar USDA FoodData Central).',
+      name: 'Strawberry Superfood Bowl',
+      desc: 'Stroberi & pisang beku, Greek yogurt, dan susu segar.',
       color: '#f43f5e',
       swirlColor: '#fb7185',
       bowlFill: '#e11d48',
@@ -25,8 +25,8 @@ const smoothieData = {
     },
     'malibu-mango': {
       id: 'malibu-mango',
-      name: 'Malibu Mango Tropical Drink Base',
-      desc: '120g frozen mango, 60g nanas, 60g pisang, 100ml santan kelapa (coconut milk), & madu (350ml botol higienis).',
+      name: 'Malibu Mango Tropical',
+      desc: 'Mangga beku, nanas, pisang, santan kelapa & madu murni.',
       color: '#f59e0b',
       swirlColor: '#fbbf24',
       bowlFill: '#d97706',
@@ -34,15 +34,15 @@ const smoothieData = {
       cals: 231,
       protein: 2.4,
       fiber: 4.5,
-      tag: 'Tropical Hydration & Vitamin C'
+      tag: 'Tropical & Vitamin C'
     }
   },
 
   boosters: {
     'fresh-milk': {
       id: 'fresh-milk',
-      name: 'Fresh Milk Creamy (Susu Segar)',
-      desc: '100ml susu segar murni (Fresh Milk) (USDA: 61 kcal, 3.2g protein).',
+      name: 'Fresh Milk Creamy',
+      desc: '100ml susu segar murni • +61 kcal, 3.2g protein',
       price: 2000,
       cals: 61,
       protein: 3.2,
@@ -50,8 +50,8 @@ const smoothieData = {
     },
     'pure-honey': {
       id: 'pure-honey',
-      name: 'Madu Murni Alami (Honey)',
-      desc: '1 sdm (15g) madu murni lebah alami (USDA: 45 kcal, kaya antioksidan).',
+      name: 'Madu Murni Alami',
+      desc: '1 sdm madu lebah alami • +45 kcal, antioksidan',
       price: 1000,
       cals: 45,
       protein: 0.1,
@@ -62,8 +62,8 @@ const smoothieData = {
   toppings: {
     'granola': {
       id: 'granola',
-      name: 'Crunchy Toasted Granola',
-      desc: '20g granola madu gandum renyah (USDA: 98 kcal, 2.7g protein, 1.8g serat).',
+      name: 'Toasted Granola',
+      desc: '20g granola madu renyah • +98 kcal',
       price: 2000,
       cals: 98,
       protein: 2.7,
@@ -72,7 +72,7 @@ const smoothieData = {
     'fresh-strawberry': {
       id: 'fresh-strawberry',
       name: 'Irisan Stroberi Segar',
-      desc: '30g (~2 butir) irisan stroberi segar (USDA: 10 kcal, kaya Vitamin C).',
+      desc: '30g stroberi segar • +10 kcal, Vitamin C',
       price: 2000,
       cals: 10,
       protein: 0.2,
@@ -80,8 +80,8 @@ const smoothieData = {
     },
     'fresh-banana': {
       id: 'fresh-banana',
-      name: 'Irisan Pisang Ambon Segar',
-      desc: '30g (~3-4 irisan) pisang segar kaya kalium (USDA: 27 kcal, 0.3g protein).',
+      name: 'Irisan Pisang Segar',
+      desc: '30g pisang Ambon segar • +27 kcal, kalium',
       price: 1000,
       cals: 27,
       protein: 0.3,
@@ -146,13 +146,14 @@ function renderBaseTabs() {
     const isActive = key === currentBowl.base;
     return `
       <div class="base-tab-card ${isActive ? 'active' : ''}" role="radio" tabindex="0" aria-checked="${isActive}" onclick="selectBase('${key}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectBase('${key}');}">
-        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px;">
-          <h4 style="font-weight: 700; color: #ffffff; font-size: 0.95rem;">${b.name}</h4>
-          <span style="font-weight: 800; color: ${b.color}; font-size: 0.9rem;">${formatRupiah(b.price)}</span>
+        <div class="option-card-header">
+          <h4 class="option-card-title" style="font-size: 0.94rem;">${b.name}</h4>
+          <span class="option-check-dot" aria-hidden="true">✓</span>
         </div>
-        <p style="font-size: 0.78rem; color: var(--text-muted); line-height: 1.4;">${b.desc}</p>
-        <div style="margin-top: 8px;">
-          <span style="font-size: 0.7rem; padding: 2px 8px; border-radius: 9999px; background: rgba(255,255,255,0.06); color: ${b.swirlColor};">${b.tag}</span>
+        <p class="option-card-desc">${b.desc}</p>
+        <div style="margin-top: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+          <span style="font-size: 0.68rem; padding: 3px 9px; border-radius: 9999px; background: rgba(255,255,255,0.05); color: ${b.swirlColor}; font-weight: 600;">${b.tag}</span>
+          <span class="option-card-price" style="color: ${b.color}; font-size: 0.88rem;">${formatRupiah(b.price)}</span>
         </div>
       </div>
     `;
@@ -186,9 +187,13 @@ function healthiestBowl() {
 }
 
 function selectBase(key) {
+  const changed = currentBowl.base !== key;
   currentBowl.base = key;
   renderBaseTabs();
   renderStage();
+  if (changed && window.SmoothieMotion) {
+    window.SmoothieMotion.pulseStage(document.getElementById('bowlStageSvgContainer'));
+  }
   updateNutrition();
 }
 
@@ -201,11 +206,14 @@ function renderBoosters() {
     const isSelected = key === currentBowl.booster;
     return `
       <div class="booster-chip ${isSelected ? 'selected' : ''}" role="checkbox" tabindex="0" aria-checked="${isSelected}" onclick="selectBooster('${key}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectBooster('${key}');}">
-        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
-          <span style="font-weight: 600; font-size: 0.84rem; color: #ffffff;">${item.name}</span>
-          <span style="font-size: 0.78rem; color: var(--gold); font-weight: 700;">+${formatRupiah(item.price)}</span>
+        <div class="option-card-header">
+          <span class="option-card-title">${item.name}</span>
+          <span style="display: inline-flex; align-items: center; gap: 7px;">
+            <span class="option-card-price" style="color: var(--gold);">+${formatRupiah(item.price)}</span>
+            <span class="option-check-dot" aria-hidden="true">✓</span>
+          </span>
         </div>
-        <span style="font-size: 0.72rem; color: var(--text-muted); margin-top: 2px;">${item.desc}</span>
+        <span class="option-card-desc">${item.desc}</span>
       </div>
     `;
   }).join('');
@@ -227,11 +235,14 @@ function renderToppings() {
     const isChecked = currentBowl.toppings.includes(key);
     return `
       <div class="topping-toggle-card ${isChecked ? 'active' : ''}" role="checkbox" tabindex="0" aria-checked="${isChecked}" onclick="toggleTopping('${key}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleTopping('${key}');}">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-          <span style="font-weight: 600; font-size: 0.85rem; color: #ffffff;">${item.name}</span>
-          <span style="font-size: 0.78rem; color: #fb7185; font-weight: 700;">+${formatRupiah(item.price)}</span>
+        <div class="option-card-header">
+          <span class="option-card-title">${item.name}</span>
+          <span style="display: inline-flex; align-items: center; gap: 7px;">
+            <span class="option-card-price" style="color: #fb7185;">+${formatRupiah(item.price)}</span>
+            <span class="option-check-dot" aria-hidden="true">✓</span>
+          </span>
         </div>
-        <span style="font-size: 0.72rem; color: var(--text-muted); margin-top: 2px;">${item.desc}</span>
+        <span class="option-card-desc">${item.desc}</span>
       </div>
     `;
   }).join('');
@@ -263,9 +274,9 @@ function renderStage() {
 
   if (isMalibuBottle) {
     if (statusEl) statusEl.textContent = 'Interactive 3D Preview';
-    if (titleEl) titleEl.textContent = 'Malibu Mango Tropical Blend';
+    if (titleEl) titleEl.textContent = 'Malibu Mango';
     if (chipEl) {
-      chipEl.textContent = '3D Glass Studio';
+      chipEl.textContent = '360° 3D';
       chipEl.classList.add('mango-3d-chip');
     }
 
@@ -284,9 +295,9 @@ function renderStage() {
     }
     stage.classList.remove('malibu-3d-active');
     if (statusEl) statusEl.textContent = 'Live Texture Preview';
-    if (titleEl) titleEl.textContent = 'Sub-Zero Fruit Blend';
+    if (titleEl) titleEl.textContent = 'Strawberry Bowl';
     if (chipEl) {
-      chipEl.textContent = 'Custom Atelier';
+      chipEl.textContent = 'Preview';
       chipEl.classList.remove('mango-3d-chip');
     }
   }
@@ -550,10 +561,17 @@ function updateNutrition() {
   const fiberEl = document.getElementById('hudFiber');
   const priceEl = document.getElementById('hudPrice');
 
-  if (calsEl) calsEl.textContent = `${Math.round(cals)} kcal`;
-  if (protEl) protEl.textContent = `${Math.round(prot * 10) / 10}g`;
-  if (fiberEl) fiberEl.textContent = `${Math.round(fiber * 10) / 10}g`;
-  if (priceEl) priceEl.textContent = formatRupiah(price);
+  if (window.SmoothieMotion && window.SmoothieMotion.animateNumber) {
+    window.SmoothieMotion.animateNumber(calsEl, Math.round(cals), (v) => `${Math.round(v)} kcal`, 380);
+    window.SmoothieMotion.animateNumber(protEl, prot, (v) => `${Math.round(v * 10) / 10}g`, 380);
+    window.SmoothieMotion.animateNumber(fiberEl, fiber, (v) => `${Math.round(v * 10) / 10}g`, 380);
+    window.SmoothieMotion.animateNumber(priceEl, price, (v) => formatRupiah(Math.round(v / 100) * 100), 420);
+  } else {
+    if (calsEl) calsEl.textContent = `${Math.round(cals)} kcal`;
+    if (protEl) protEl.textContent = `${Math.round(prot * 10) / 10}g`;
+    if (fiberEl) fiberEl.textContent = `${Math.round(fiber * 10) / 10}g`;
+    if (priceEl) priceEl.textContent = formatRupiah(price);
+  }
 
   // Animated Nutrient Gauges
   const calsBar = document.getElementById('hudCalsBar');
@@ -599,6 +617,9 @@ function addCustomBowlToBag() {
 
   orderBag = SmoothieStore.addItem(item);
   updateBagBadge();
+  if (window.SmoothieMotion) {
+    window.SmoothieMotion.popBadge(document.getElementById('cartBadgeCount'));
+  }
   const totals = SmoothieStore.calculateTotals(orderBag);
   if (totals.discount > 0) {
     notifyGuest(`🎉 Auto-Combo Aktif! Hemat ${formatRupiah(totals.discount)}`);

@@ -13,7 +13,7 @@ const wrapIngredients = {
     'tortilla': {
       id: 'tortilla',
       name: 'Classic Toasted Tortilla',
-      desc: 'Tortilla gandum 8-inci dipanggang hangat (Standar USDA: ~45g).',
+      desc: 'Tortilla gandum 8-inci dipanggang hangat.',
       color: '#d4af37',
       dark: '#854d0e',
       price: 0,
@@ -27,7 +27,7 @@ const wrapIngredients = {
     'romaine': {
       id: 'romaine',
       name: 'Romaine Lettuce Segar',
-      desc: 'Selada romaine renyah 50g dicuci higienis, kaya Vitamin A & K (USDA: 17 kcal/100g).',
+      desc: '50g selada romaine renyah, kaya Vitamin A & K.',
       color: '#4ade80',
       price: 0,
       cals: 9,
@@ -37,7 +37,7 @@ const wrapIngredients = {
     'lettuce': {
       id: 'lettuce',
       name: 'Fresh Crisp Lettuce',
-      desc: 'Daun selada segar crunchy 50g penyejuk tekstur (USDA: 14 kcal/100g).',
+      desc: '50g daun selada segar ringan & crunchy.',
       color: '#22c55e',
       price: 0,
       cals: 7,
@@ -46,8 +46,8 @@ const wrapIngredients = {
     },
     'duo-lettuce': {
       id: 'duo-lettuce',
-      name: 'Duo Romaine & Lettuce Mix',
-      desc: 'Kombinasi romaine & fresh lettuce 70g untuk crunch berlapis.',
+      name: 'Duo Romaine & Lettuce',
+      desc: '70g kombinasi romaine & lettuce untuk ekstra crunch.',
       color: '#16a34a',
       price: 1000,
       cals: 12,
@@ -59,8 +59,8 @@ const wrapIngredients = {
   proteins: {
     'boneless-chicken': {
       id: 'boneless-chicken',
-      name: 'Savory Boneless Grilled Chicken',
-      desc: '100g dada ayam fillet panggang tanpa kulit & minyak berlebih (Standar USDA FoodData Central).',
+      name: 'Boneless Grilled Chicken',
+      desc: '100g dada ayam fillet panggang rendah minyak.',
       color: '#f59e0b',
       price: 0,
       cals: 165,
@@ -72,8 +72,8 @@ const wrapIngredients = {
   dressings: {
     'thousand-island': {
       id: 'thousand-island',
-      name: 'Thousand Island Dressing',
-      desc: 'Saus Thousand Island creamy segar asam-manis klasik (1 sdm / 15ml, USDA: 59 kcal).',
+      name: 'Thousand Island',
+      desc: 'Saus creamy asam-manis klasik • 15ml',
       color: '#fca5a5',
       price: 0,
       cals: 59,
@@ -82,8 +82,8 @@ const wrapIngredients = {
     },
     'roasted-sesame': {
       id: 'roasted-sesame',
-      name: 'Roasted Sesame (Wijen Sangrai)',
-      desc: 'Saus wijen sangrai gurih ala Jepang (Standar Kewpie: 15ml / 1 sdm).',
+      name: 'Roasted Sesame',
+      desc: 'Saus wijen sangrai gurih ala Jepang • 15ml',
       color: '#fed7aa',
       price: 1000,
       cals: 62,
@@ -95,8 +95,8 @@ const wrapIngredients = {
   toppings: {
     'extra-chicken': {
       id: 'extra-chicken',
-      name: 'Ekstra Boneless Chicken (+50g)',
-      desc: 'Tambahan 50g fillet dada ayam panggang empuk (USDA: 82 kcal, +15.5g protein).',
+      name: 'Ekstra Chicken (+50g)',
+      desc: 'Fillet dada ayam panggang • +15.5g protein',
       price: 5000,
       cals: 82,
       protein: 15.5,
@@ -104,8 +104,8 @@ const wrapIngredients = {
     },
     'extra-greens': {
       id: 'extra-greens',
-      name: 'Ekstra Selada Romaine Segar (+30g)',
-      desc: 'Tambahan daun selada romaine renyah & higienis (USDA: 5 kcal, +0.4g protein, +0.7g serat).',
+      name: 'Ekstra Romaine (+30g)',
+      desc: 'Daun selada romaine renyah • +0.7g serat',
       price: 1000,
       cals: 5,
       protein: 0.4,
@@ -113,8 +113,8 @@ const wrapIngredients = {
     },
     'extra-dressing': {
       id: 'extra-dressing',
-      name: 'Ekstra Saus Salad (+15ml)',
-      desc: 'Tambahan 1 sdm saus pilihan (Thousand Island / Roasted Sesame) (+59 kcal).',
+      name: 'Ekstra Saus (+15ml)',
+      desc: 'Tambahan 1 sdm saus pilihan • +59 kcal',
       price: 1000,
       cals: 59,
       protein: 0.2,
@@ -468,10 +468,17 @@ function updateNutrition() {
   const fiberEl = document.getElementById('hudFiber');
   const priceEl = document.getElementById('hudPrice');
 
-  if (calsEl) calsEl.textContent = `${Math.round(cals)} kcal`;
-  if (protEl) protEl.textContent = `${Math.round(prot * 10) / 10}g`;
-  if (fiberEl) fiberEl.textContent = `${Math.round(fiber * 10) / 10}g`;
-  if (priceEl) priceEl.textContent = formatRupiah(price);
+  if (window.SmoothieMotion && window.SmoothieMotion.animateNumber) {
+    window.SmoothieMotion.animateNumber(calsEl, Math.round(cals), (v) => `${Math.round(v)} kcal`, 380);
+    window.SmoothieMotion.animateNumber(protEl, prot, (v) => `${Math.round(v * 10) / 10}g`, 380);
+    window.SmoothieMotion.animateNumber(fiberEl, fiber, (v) => `${Math.round(v * 10) / 10}g`, 380);
+    window.SmoothieMotion.animateNumber(priceEl, price, (v) => formatRupiah(Math.round(v / 100) * 100), 420);
+  } else {
+    if (calsEl) calsEl.textContent = `${Math.round(cals)} kcal`;
+    if (protEl) protEl.textContent = `${Math.round(prot * 10) / 10}g`;
+    if (fiberEl) fiberEl.textContent = `${Math.round(fiber * 10) / 10}g`;
+    if (priceEl) priceEl.textContent = formatRupiah(price);
+  }
 
   // Animated Nutrient Gauges
   const calsBar = document.getElementById('hudCalsBar');
@@ -518,6 +525,9 @@ function addCustomWrapToBag() {
 
   orderBag = SmoothieStore.addItem(item);
   updateBagBadge();
+  if (window.SmoothieMotion) {
+    window.SmoothieMotion.popBadge(document.getElementById('cartBadgeCount'));
+  }
   const totals = SmoothieStore.calculateTotals(orderBag);
   if (totals.discount > 0) {
     notifyGuest(`🎉 Auto-Combo Aktif! Hemat ${formatRupiah(totals.discount)}`);

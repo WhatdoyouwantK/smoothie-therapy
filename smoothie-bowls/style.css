@@ -510,9 +510,17 @@ a:focus-visible,
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 18px;
+  gap: 12px;
+  margin-bottom: 14px;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--border-subtle);
+}
+.visualizer-title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  line-height: 1.2;
+  color: #ffffff;
+  margin: 0;
 }
 .stage-pill,
 .visualizer-status {
@@ -523,13 +531,15 @@ a:focus-visible,
   text-transform: uppercase;
 }
 .visualizer-chip {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: #fb7185;
   font-weight: 600;
   border: 1px solid rgba(251, 113, 133, 0.3);
-  padding: 2px 8px;
+  padding: 4px 10px;
   border-radius: 999px;
   background: rgba(251, 113, 133, 0.08);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .stage-thermal-temp {
   font-size: 0.72rem;
@@ -666,32 +676,51 @@ a:focus-visible,
 .macro-hud-bar,
 .studio-hud-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: 1fr 0.85fr 0.85fr 1.2fr;
   gap: 8px;
-  margin-top: 18px;
-  padding: 12px;
+  align-items: center;
+  margin-top: 14px;
+  padding: 12px 10px;
   background: rgba(0, 0, 0, 0.35);
   border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
   text-align: center;
 }
+.hud-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+}
+.hud-item.highlighted {
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  padding-left: 8px;
+}
 .macro-box-label,
 .hud-label {
-  font-size: 0.62rem;
+  display: block;
+  font-size: 0.6rem;
   color: var(--text-muted);
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 0.8px;
+  line-height: 1.1;
+  white-space: nowrap;
 }
 .macro-box-val,
 .hud-val {
-  font-size: 0.95rem;
+  display: block;
+  font-size: 0.88rem;
   font-weight: 700;
   color: #ffffff;
-  margin-top: 2px;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 .macro-box-val.highlight-ruby,
 .hud-item.highlighted .hud-val {
   color: #fb7185;
+  font-size: 0.92rem;
 }
 .macro-box-val.highlight-cyan {
   color: var(--cyan);
@@ -700,10 +729,11 @@ a:focus-visible,
 /* Animated HUD Nutrient Gauges & Ruby Price Badge */
 .hud-gauge-bar {
   width: 100%;
+  max-width: 52px;
   height: 3px;
   background: rgba(255, 255, 255, 0.1);
   border-radius: 99px;
-  margin-top: 6px;
+  margin-top: 2px;
   overflow: hidden;
 }
 .hud-gauge-fill {
@@ -1871,7 +1901,11 @@ footer {
   .macro-hud-bar,
   .studio-hud-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
+    gap: 10px 8px;
+  }
+  .hud-item.highlighted {
+    border-left: none;
+    padding-left: 0;
   }
   .ingredient-cards-grid,
   .base-selector-grid,

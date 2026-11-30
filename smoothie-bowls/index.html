@@ -17,6 +17,7 @@
   <!-- Dedicated Stylesheet -->
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="../shared/checkout-extras.css">
+  <link rel="stylesheet" href="../shared/motion.css">
 </head>
 <body>
 
@@ -36,11 +37,11 @@
       </div>
 
       <nav class="nav-links">
-        <a href="../index.html" class="nav-link">← Menu Utama</a>
         <a href="#studio" class="nav-link">Studio Racik</a>
-        <a href="#coldchain" class="nav-link">Komitmen Kesegaran</a>
+        <a href="#coldchain" class="nav-link">Kualitas Bahan</a>
         <a href="../salad/index.html" class="nav-portal-pill">
-          <span>🥗 Chicken Salad Wrap Studio →</span>
+          <span>Salad Wrap Studio</span>
+          <span class="st-arrow-glide">→</span>
         </a>
       </nav>
 
@@ -68,8 +69,8 @@
           <i data-lucide="award" style="width: 13px; height: 13px;"></i>
           <span>Artisanal Superfood Bowls</span>
         </div>
-        <h1>Artisanal <em>Smoothie Bowls & Malibu Mango</em></h1>
-        <p>100% buah beku asli (strawberry, pisang, mangga, nanas) diolah lembut dengan yoghurt, susu segar (fresh milk), santan kelapa, dan madu murni alami tanpa pemanis buatan berlebih. Pilihan camilan & minuman sehat penambah energi yang ramah di kantong (Rp 15.000 – Rp 25.000).</p>
+        <h1>Artisanal <em>Smoothie Bowls &amp; Malibu Mango</em></h1>
+        <p>100% buah beku asli dipadukan Greek yogurt, susu segar, santan kelapa, dan madu murni—tanpa pemanis buatan berlebih.</p>
 
         <div class="hero-badges-strip">
           <div class="hero-stat-badge">
@@ -91,9 +92,9 @@
             <i data-lucide="sliders" style="width: 16px; height: 16px;"></i>
             <span>Buka Studio Racik</span>
           </a>
-          <a href="../index.html" class="btn-ghost">
-            <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i>
-            <span>Kembali ke Menu Utama</span>
+          <a href="#coldchain" class="btn-ghost">
+            <span>Kualitas Bahan</span>
+            <i data-lucide="arrow-down" style="width: 15px; height: 15px;"></i>
           </a>
         </div>
       </div>
@@ -121,18 +122,15 @@
           <span>Interactive Studio</span>
         </div>
         <h2 class="section-title">The Smoothie <em>Studio</em></h2>
-        <p class="section-subtext">Pilih basis smoothie bowl atau minuman tropis Malibu Mango, tambahkan booster susu segar atau madu murni, serta topping granola &amp; buah segar.</p>
+        <p class="section-subtext">Pilih basis favoritmu, lalu sesuaikan booster dan topping sesuai selera.</p>
       </div>
 
       <div class="studio-workspace-grid">
         <!-- Live Graphic Visualizer -->
         <div class="studio-visualizer-card">
           <div class="visualizer-header">
-            <div>
-              <span class="visualizer-status" id="visualizerStatus">Live Texture Preview</span>
-              <h3 id="visualizerTitle" style="font-family: var(--font-serif); font-size: 1.3rem; color: #ffffff;">Sub-Zero Fruit Blend</h3>
-            </div>
-            <span class="visualizer-chip" id="visualizerChip">Custom Atelier</span>
+            <h3 id="visualizerTitle" class="visualizer-title">Strawberry Bowl</h3>
+            <span class="visualizer-chip" id="visualizerChip">Preview</span>
           </div>
 
           <div class="studio-stage-box" id="bowlStageSvgContainer">
@@ -157,20 +155,19 @@
               <div class="hud-gauge-bar"><div class="hud-gauge-fill fiber-fill" id="hudFiberBar" style="width: 64%;"></div></div>
             </div>
             <div class="hud-item highlighted">
-              <span class="hud-label">Harga Total</span>
+              <span class="hud-label">Total</span>
               <span class="hud-val" id="hudPrice">Rp 22.000</span>
-              <span class="hud-price-badge ruby-badge"><span class="pulse-dot ruby-dot"></span>Live</span>
             </div>
           </div>
 
           <div class="quick-pick-row">
             <button class="quick-pick-btn ruby" onclick="surpriseMeBowl()">🎲 Surprise Me</button>
-            <button class="quick-pick-btn ruby" onclick="healthiestBowl()">💪 Healthiest Combo</button>
+            <button class="quick-pick-btn ruby" onclick="healthiestBowl()">💪 Healthiest</button>
           </div>
 
           <button class="btn-ruby" style="width: 100%; justify-content: center; margin-top: 12px;" onclick="addCustomBowlToBag()">
             <i data-lucide="plus-circle" style="width: 16px; height: 16px;"></i>
-            <span>+ Masukkan ke Keranjang Pre-Order</span>
+            <span>Tambah ke Keranjang</span>
           </button>
         </div>
 
@@ -180,10 +177,10 @@
           <div class="control-group-block">
             <div class="control-header-row">
               <div>
-                <span class="control-step-badge">Langkah 01</span>
-                <h3 class="control-title">Pilihan Basis Racikan</h3>
+                <span class="control-step-badge">01 • Basis</span>
+                <h3 class="control-title">Pilih Basis</h3>
               </div>
-              <span class="control-hint">Pilih 1 Basis</span>
+              <span class="control-hint">Pilih 1</span>
             </div>
             <div class="base-selector-grid" id="baseSelectorContainer" role="radiogroup" aria-label="Pilihan Basis Racikan"></div>
           </div>
@@ -192,10 +189,10 @@
           <div class="control-group-block">
             <div class="control-header-row">
               <div>
-                <span class="control-step-badge">Langkah 02</span>
-                <h3 class="control-title">Booster Nutrisi Tambahan</h3>
+                <span class="control-step-badge">02 • Booster</span>
+                <h3 class="control-title">Tambahan Nutrisi</h3>
               </div>
-              <span class="control-hint">Pilih 1 Booster (Opsional)</span>
+              <span class="control-hint">Opsional</span>
             </div>
             <div class="boosters-grid" id="boostersContainer" role="group" aria-label="Booster Nutrisi Tambahan"></div>
           </div>
@@ -204,10 +201,10 @@
           <div class="control-group-block">
             <div class="control-header-row">
               <div>
-                <span class="control-step-badge">Langkah 03</span>
-                <h3 class="control-title">Topping Granola & Potongan Buah</h3>
+                <span class="control-step-badge">03 • Topping</span>
+                <h3 class="control-title">Granola &amp; Buah Segar</h3>
               </div>
-              <span class="control-hint">Bahan Resmi (Opsional)</span>
+              <span class="control-hint">Opsional</span>
             </div>
             <div class="ingredient-cards-grid" id="toppingsContainer" role="group" aria-label="Topping Granola dan Potongan Buah"></div>
           </div>
@@ -478,9 +475,10 @@
     </div>
   </footer>
 
-  <!-- Shared Store + Three.js 3D Studio Engine + Dedicated App JS Engine -->
+  <!-- Shared Store + Motion Engine + Three.js 3D Studio Engine + Dedicated App JS Engine -->
   <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
   <script src="../shared/cart-store.js"></script>
+  <script src="../shared/motion.js"></script>
   <script src="malibu-3d.js"></script>
   <script src="app.js"></script>
 </body>
